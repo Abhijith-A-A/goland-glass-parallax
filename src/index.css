@@ -110,12 +110,38 @@
   animation: spin-around calc(var(--speed) * 2) infinite linear;
 }
 
+/* Calm live-space breathing motion (GPU-composited only) */
+@keyframes live-drift {
+  0%, 100% { transform: translate3d(0, 0px, 0) scale(1.06); }
+  50% { transform: translate3d(0, -10px, 0) scale(1.09); }
+}
+
+@keyframes live-float {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+.live-drift {
+  animation: live-drift 14s ease-in-out infinite;
+}
+
+.live-float {
+  animation: live-float 6.5s ease-in-out infinite;
+}
+
+.live-float-delayed {
+  animation: live-float 7.5s ease-in-out 1.4s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .accordion-content[data-state="open"],
   .accordion-content[data-state="closed"],
   .animate-shimmer-slide,
-  .animate-spin-around {
+  .animate-spin-around,
+  .live-drift,
+  .live-float,
+  .live-float-delayed {
     animation: none;
   }
 }
